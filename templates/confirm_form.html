@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-end mt-4">
+    <a href="{{ url_for('logout') }}" class="btn diabetes-btn-logout">
+        <i class="fas fa-sign-out-alt me-2"></i> Logout
+    </a>
+</div>
+<div class="container diabetes-container">
+    <div class="text-center mb-4">
+        <i class="fas fa-clipboard-check cute-icon" style="color: #d64b4b;"></i>
+        <h1 class="diabetes-title">Ready to Complete Your Profile?</h1>
+    </div>
+
+    <div class="text-center">
+        <p>We'd love to learn more about your diabetes management needs.</p>
+        <p>This will only take 2 minutes!</p>
+        
+        <div class="mt-4">
+            <a href="{{ url_for('diabetes_form') }}" class="btn diabetes-btn-primary">
+                <i class="fas fa-check-circle me-2"></i> Yes, Continue
+            </a>
+            
+            <a href="{{ url_for('logout') }}" class="btn diabetes-btn-secondary ms-2">
+                <i class="fas fa-times-circle me-2"></i> Maybe Later
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

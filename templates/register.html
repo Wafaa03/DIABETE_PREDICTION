@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}SweetCare Registration{% endblock %}
+
+{% block content %}
+<div class="container diabetes-container">
+    <!-- Logo Section -->
+    <div class="text-center mb-4">
+        <img src="{{ url_for('static', filename='images/Glycosy.png') }}" alt="SweetCare Logo" class="diabetes-logo">
+        <h1 class="diabetes-title">Join Glycosy</h1>
+        <p class="diabetes-subtitle">Your diabetes care journey starts here 💙</p>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="diabetes-alert">
+        <ul class="mb-0">
+            {% for message in messages %}
+            <li><i class="fas fa-exclamation-circle me-2"></i>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- Registration Form -->
+    <form method="POST" class="mb-4">
+        <!-- Username Field -->
+        <div class="mb-3">
+            <label class="diabetes-form-label">Username</label>
+            <div class="input-group diabetes-input">
+                <span class="input-group-text">
+                    <i class="fas fa-user" style="color: #d64b4b;"></i>
+                </span>
+                <input type="text" class="form-control" name="username" placeholder="SweetUsername" required>
+            </div>
+        </div>
+
+        <!-- Add this field to your register form -->
+        <div class="form-group mb-3">
+            <label for="email">Email</label>
+            <div class="input-group diabetes-input">
+                <span class="input-group-text">
+                    <i class="fas fa-user" style="color: #d64b4b;"></i>
+                </span>
+                <input type="email" class="form-control" id="email" name="email" placeholder="email" required>
+            </div>
+
+        </div>
+
+
+        <!-- Password Field -->
+        <div class="mb-3">
+            <label class="diabetes-form-label">Password</label>
+            <div class="input-group diabetes-input">
+                <span class="input-group-text">
+                    <i class="fas fa-lock" style="color: #d64b4b;"></i>
+                </span>
+                <input type="password" class="form-control" name="password" id="password" placeholder="Create password"
+                    required>
+                <span class="input-group-text toggle-password" style="cursor: pointer;">
+                    <i class="fas fa-eye" style="color: #d64b4b;"></i>
+                </span>
+            </div>
+            <div class="password-strength mt-2">
+                <div class="password-strength-bar" style="width: 0%;"></div>
+            </div>
+            <small class="diabetes-hint">8+ characters with numbers</small>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="mb-4">
+            <label class="diabetes-form-label">Confirm Password</label>
+            <div class="input-group diabetes-input">
+                <span class="input-group-text">
+                    <i class="fas fa-check-double" style="color: #d64b4b;"></i>
+                </span>
+                <input type="password" class="form-control" name="confirm_password" placeholder="Re-type password"
+                    required>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn diabetes-btn-register w-100 mb-3">
+            <i class="fas fa-user-plus me-2"></i> Create My Account
+        </button>
+
+        <div class="text-center diabetes-terms">
+            <small>By joining, you agree to our <a href="#" style="color: #4285f4;">Terms</a> and <a href="#"
+                    style="color: #4285f4;">Privacy Policy</a></small>
+        </div>
+    </form>
+
+    <!-- Login Link -->
+    <div class="text-center">
+        <p class="diabetes-login-prompt">Already have an account?</p>
+        <a href="{{ url_for('login') }}" class="btn diabetes-btn-login">
+            <i class="fas fa-sign-in-alt me-2"></i> Sign In Now
+        </a>
+    </div>
+</div>
+
+<!-- JavaScript for password toggle and strength -->
+<script>
+    // Password visibility toggle
+    document.querySelector('.toggle-password').addEventListener('click', function () {
+        const passwordField = document.getElementById('password');
+        const icon = this.querySelector('i');
+        if (passwordField.type === 'password') {
+            passwordField.type = 'text';
+            icon.classList.replace('fa-eye', 'fa-eye-slash');
+        } else {
+            passwordField.type = 'password';
+            icon.classList.replace('fa-eye-slash', 'fa-eye');
+        }
+    });
+
+    // Password strength indicator
+    document.getElementById('password').addEventListener('input', function (e) {
+        const strengthBar = document.querySelector('.password-strength-bar');
+        const strength = Math.min(e.target.value.length / 8 * 100, 100);
+
+        strengthBar.style.width = strength + '%';
+        strengthBar.style.backgroundColor = strength < 40 ? '#ff4757' :
+            strength < 70 ? '#ffa502' : '#2ed573';
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-end mt-4">
+    <a href="{{ url_for('logout') }}" class="btn diabetes-btn-logout">
+        <i class="fas fa-sign-out-alt me-2"></i> Logout
+    </a>
+</div>
+<div class="container diabetes-container">
+    <div class="text-center mb-4">
+        <i class="fas fa-file-medical cute-icon" style="color: #d64b4b;"></i>
+        <h1 class="diabetes-title">Diabetes Profile</h1>
+    </div>
+
+    <form method="POST" action="{{ url_for('predict') }}">
+        
+        
+        <!-- Dataset-related fields -->
+        <div class="mb-3">
+            <label class="diabetes-form-label">Pregnancies</label>
+            <input type="number" class="form-control" name="pregnancies" min="0" max="20" step="1" placeholder="e.g. 2"
+                required>
+        </div>
+
+
+        <div class="mb-3">
+            <label class="diabetes-form-label">Glucose (mg/dL)</label>
+            <input type="number" class="form-control" name="glucose" min="50" max="250" step="1" placeholder="e.g. 120"
+                required>
+        </div>
+
+
+        <div class="mb-3">
+            <label class="diabetes-form-label">Blood Pressure (mm Hg)</label>
+            <input type="number" class="form-control" name="bloodpressure" min="40" max="130" step="1"
+                placeholder="e.g. 70" required>
+        </div>
+
+
+        <div class="mb-3">
+            <label class="diabetes-form-label">Skin Thickness (mm)</label>
+            <input type="number" class="form-control" name="skinthickness" min="0" max="100" step="1"
+                placeholder="e.g. 30" required>
+        </div>
+
+
+        <div class="mb-3">
+            <label class="diabetes-form-label">Insulin (µU/mL)</label>
+            <input type="number" class="form-control" name="insulin" min="0" max="900" step="1" placeholder="e.g. 80"
+                required>
+        </div>
+
+
+        <div class="mb-3">
+            <label class="diabetes-form-label">BMI (Body Mass Index)</label>
+            <input type="number" class="form-control" name="bmi" min="10" max="70" step="0.1" placeholder="e.g. 26.0"
+                required>
+        </div>
+
+
+        <div class="mb-3">
+            <label class="diabetes-form-label">Diabetes Pedigree Function</label>
+            <input type="number" class="form-control" name="diabetespedigreefunction" min="0.0" max="3.0" step="0.01"
+                placeholder="e.g. 0.34" required>
+        </div>
+
+
+        <div class="mb-3">
+            <label class="diabetes-form-label">Age</label>
+            <input type="number" class="form-control" name="age" min="10" max="100" step="1" placeholder="e.g. 55"
+                required>
+        </div>
+
+
+        <button type="submit" class="btn diabetes-btn-primary w-100">
+            <i class="fas fa-save me-2"></i> Voir le résultat
+        </button>
+    </form>
+</div>
+{% endblock %}

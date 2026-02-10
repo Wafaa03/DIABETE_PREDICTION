@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-end mt-4">
+    <a href="{{ url_for('logout') }}" class="btn diabetes-btn-logout">
+        <i class="fas fa-sign-out-alt me-2"></i> Logout
+    </a>
+</div>
+<div class="container">
+    <h2>Diabetes Prediction Result</h2>
+    <div class="result-section">
+        <p><strong>Prediction:</strong> {{ result }}</p>
+        <p><strong>Probability:</strong> {{ probability }}%</p>
+    </div>
+    
+    <h3>Your Data:</h3>
+    <table class="table">
+        <tr><td>Pregnancies:</td><td>{{ form_data.pregnancies }}</td></tr>
+        <tr><td>Glucose:</td><td>{{ form_data.glucose }}</td></tr>
+        <tr><td>Blood Pressure:</td><td>{{ form_data.bloodpressure }}</td></tr>
+        <tr><td>Skin Thickness:</td><td>{{ form_data.skinthickness }}</td></tr>
+        <tr><td>Insulin:</td><td>{{ form_data.insulin }}</td></tr>
+        <tr><td>BMI:</td><td>{{ form_data.bmi }}</td></tr>
+        <tr><td>Diabetes Pedigree:</td><td>{{ form_data.diabetespedigreefunction }}</td></tr>
+        <tr><td>Age:</td><td>{{ form_data.age }}</td></tr>
+    </table>
+    <div class="text-center mt-4"> 
+    <div class="d-flex justify-content-center gap-3">
+    <form action="{{ url_for('generate_pdf') }}" method="POST">
+        <input type="hidden" name="pregnancies" value="{{ form_data.pregnancies }}">
+        <input type="hidden" name="glucose" value="{{ form_data.glucose }}">
+        <input type="hidden" name="bloodpressure" value="{{ form_data.bloodpressure }}">
+        <input type="hidden" name="skinthickness" value="{{ form_data.skinthickness }}">
+        <input type="hidden" name="insulin" value="{{ form_data.insulin }}">
+        <input type="hidden" name="bmi" value="{{ form_data.bmi }}">
+        <input type="hidden" name="diabetespedigreefunction" value="{{ form_data.diabetespedigreefunction }}">
+        <input type="hidden" name="age" value="{{ form_data.age }}">
+        <input type="hidden" name="result" value="{{ result }}">
+        <input type="hidden" name="probability" value="{{ probability }}">
+        <button type="submit" class="btn diabetes-btn-pdf w-100">
+                <i class="fas fa-file-pdf me-2"></i> Download PDF
+            </button>
+    </form>
+    
+    <a href="{{ url_for('diabetes_form') }}" class="btn diabetes-btn-predict-again"style="width: 280px">
+            <i class="fas fa-redo me-2"></i> Make Another Prediction
+        </a>
+</div>
+</div>
+</div>
+
+{% endblock %}
